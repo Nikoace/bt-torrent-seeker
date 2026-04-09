@@ -403,11 +403,12 @@ DEPENDENCIES
   bundler-audit
   capybara
   debug
-  faraday
+  faraday (~> 2.0)
   image_processing (~> 1.2)
   importmap-rails
   jbuilder
   kamal
+  nokogiri
   propshaft
   puma (>= 5.0)
   rails (~> 8.1.3)
