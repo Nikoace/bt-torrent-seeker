@@ -15,7 +15,7 @@ module Sources
 
     # 将 "1.2 GiB" / "900 MiB" 等字符串转换为字节数
     def parse_size(size_str)
-      return nil if size_str.blank?
+      return nil if size_str.nil? || size_str.strip.empty?
 
       value, unit = size_str.strip.split(/\s+/)
       value = value.to_f
@@ -23,7 +23,7 @@ module Sources
       when "GIB", "GB" then (value * 1024**3).to_i
       when "MIB", "MB" then (value * 1024**2).to_i
       when "KIB", "KB" then (value * 1024).to_i
-      else value.to_i
+      else nil
       end
     end
   end

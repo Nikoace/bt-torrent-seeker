@@ -3,7 +3,7 @@ module Sources
     @adapters = []
 
     def self.register(adapter_class)
-      @adapters << adapter_class
+      @adapters << adapter_class unless @adapters.include?(adapter_class)
     end
 
     def self.all

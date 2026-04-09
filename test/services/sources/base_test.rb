@@ -27,9 +27,34 @@ class Sources::BaseTest < ActiveSupport::TestCase
     assert_raises(NotImplementedError) { adapter.search("test") }
   end
 
+  test "Base#fetch_latest raises NotImplementedError" do
+    adapter = Sources::Base.new
+    assert_raises(NotImplementedError) { adapter.fetch_latest("test", since: Time.now) }
+  end
+
+  test "Registry.register ignores duplicate adapter classes" do
+    Sources::Registry.reset!
+    fake = Class.new(Sources::Base)
+    Sources::Registry.register(fake)
+    Sources::Registry.register(fake)
+    assert_equal 1, Sources::Registry.all.length
+  ensure
+    Sources::Registry.reset!
+  end
+
   test "parse_size converts GiB string to bytes" do
     adapter = Sources::Base.new
-    result = adapter.send(:parse_size, "1.2 GiB")
-    assert_in_delta 1.2 * 1024**3, result, 1
+    assert_in_delta 1.2 * 1024**3, adapter.send(:parse_size, "1.2 GiB"), 1
+  end
+
+  test "parse_size returns nil for unknown unit" do
+    adapter = Sources::Base.new
+    assert_nil adapter.send(:parse_size, "700 BYTES")
+  end
+
+  test "parse_size returns nil for blank input" do
+    adapter = Sources::Base.new
+    assert_nil adapter.send(:parse_size, nil)
+    assert_nil adapter.send(:parse_size, "")
   end
 end
