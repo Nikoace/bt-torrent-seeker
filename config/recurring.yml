@@ -1,0 +1,5 @@
+# Solid Queue recurring jobs — configured in Task 14
+# production:
+#   bangumi_sync:
+#     class: BangumiSyncJob
+#     schedule: "0 2 * * *"
