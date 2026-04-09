@@ -32,4 +32,24 @@ class TorrentFilenameParserTest < ActiveSupport::TestCase
     assert_nil result[:episode]
     assert_nil result[:resolution]
   end
+
+  test "extracts episode when number immediately followed by bracket (no space)" do
+    result = TorrentFilenameParser.parse("[SubGroup] Anime Name - 28[1080p].mkv")
+    assert_equal 28, result[:episode]
+  end
+
+  test "extracts single-digit episode from bracket pattern" do
+    result = TorrentFilenameParser.parse("[字幕组][番名][1][1080p].mkv")
+    assert_equal 1, result[:episode]
+  end
+
+  test "normalizes 1920x1080 resolution to 1080p" do
+    result = TorrentFilenameParser.parse("[NC-Raws] Test - 01 (1920x1080 HEVC).mkv")
+    assert_equal "1080p", result[:resolution]
+  end
+
+  test "normalizes lowercase 4k to 4K" do
+    result = TorrentFilenameParser.parse("[SubGroup] Test - 01 [4k].mkv")
+    assert_equal "4K", result[:resolution]
+  end
 end

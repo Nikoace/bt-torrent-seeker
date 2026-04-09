@@ -1,8 +1,8 @@
 class TorrentFilenameParser
   SUB_GROUP_RE = /\A\[([^\]]+)\]/
-  EPISODE_DASH_RE = /\s-\s(\d{1,3})(?:\.\d)?\s/
-  EPISODE_BRACKET_RE = /[\[\(Ee](\d{2,3})[\]\)\s\.]/
-  RESOLUTION_RE = /\b(4K|2160p|1080[pP]|720[pP]|480[pP]|3840x2160|1920x1080|1280x720)\b/
+  EPISODE_DASH_RE = /\s-\s(\d{1,3})(?:\.\d)?(?=[\s\[\(]|\z)/
+  EPISODE_BRACKET_RE = /[\[\(Ee](\d{1,3})[\]\)\s\.]/
+  RESOLUTION_RE = /\b(4[Kk]|2160p|1080[pP]|720[pP]|480[pP]|3840x2160|1920x1080|1280x720)\b/
 
   def self.parse(filename)
     name = File.basename(filename.to_s, ".*")
@@ -42,9 +42,9 @@ class TorrentFilenameParser
     return nil unless m
 
     case m[1].downcase
-    when "2160p", "4k", "3840x2160" then "4K"
-    when "1080p"                     then "1080p"
-    when "720p"                      then "720p"
+    when "4k", "2160p", "3840x2160"  then "4K"
+    when "1080p", "1920x1080"        then "1080p"
+    when "720p",  "1280x720"         then "720p"
     when "480p"                      then "480p"
     else m[1]
     end
