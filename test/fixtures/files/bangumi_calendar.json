@@ -1,0 +1,34 @@
+[
+  {
+    "weekday": { "id": 1, "cn": "星期一" },
+    "items": [
+      {
+        "id": 425998,
+        "name": "葬送のフリーレン",
+        "name_cn": "葬送的芙莉莲",
+        "summary": "勇者一行打倒魔王后，世界回归和平...",
+        "air_date": "2023-09-29",
+        "air_weekday": 5,
+        "eps": 28,
+        "images": { "large": "https://lain.bgm.tv/pic/cover/l/test.jpg" },
+        "rating": { "score": 9.0 }
+      }
+    ]
+  },
+  {
+    "weekday": { "id": 5, "cn": "星期五" },
+    "items": [
+      {
+        "id": 111111,
+        "name": "Test Anime",
+        "name_cn": "测试番",
+        "summary": "",
+        "air_date": "2026-04-04",
+        "air_weekday": 5,
+        "eps": 12,
+        "images": { "large": null },
+        "rating": null
+      }
+    ]
+  }
+]
