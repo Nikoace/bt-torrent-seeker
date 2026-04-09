@@ -1,6 +1,6 @@
 # Source adapters are registered here.
-# Uncomment after Task 5 is complete:
-# require "sources/dmhy"
-# require "sources/nyaa"
-# Sources::Registry.register(Sources::Dmhy)
-# Sources::Registry.register(Sources::Nyaa)
+# Zeitwerk autoloads app/services/**/*.rb — no explicit require needed.
+Rails.application.config.after_initialize do
+  Sources::Registry.register(Sources::Dmhy)
+  Sources::Registry.register(Sources::Nyaa)
+end

@@ -13,6 +13,13 @@ module Sources
 
     private
 
+    # 解析 RFC 2822 / HTTP 日期字符串为 Time 对象
+    def parse_time(str)
+      Time.parse(str.to_s)
+    rescue ArgumentError
+      Time.now
+    end
+
     # 将 "1.2 GiB" / "900 MiB" 等字符串转换为字节数
     def parse_size(size_str)
       return nil if size_str.nil? || size_str.strip.empty?

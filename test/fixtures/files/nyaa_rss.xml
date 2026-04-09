@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:nyaa="https://nyaa.si/xmlns/nyaa">
+  <channel>
+    <title>Nyaa</title>
+    <item>
+      <title>[Erai-raws] Sousou no Frieren - 28 [1080p][Multiple Subtitle]</title>
+      <link>magnet:?xt=urn:btih:DDDEEEFFF333&amp;dn=test3</link>
+      <pubDate>Wed, 09 Apr 2026 02:00:00 +0000</pubDate>
+      <nyaa:size>700.3 MiB</nyaa:size>
+      <nyaa:seeders>45</nyaa:seeders>
+      <nyaa:leechers>3</nyaa:leechers>
+      <guid>https://nyaa.si/view/9999</guid>
+    </item>
+  </channel>
+</rss>
