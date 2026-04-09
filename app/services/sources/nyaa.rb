@@ -1,6 +1,3 @@
-require "uri"
-require "net/http"
-
 module Sources
   class Nyaa < Base
     SEARCH_URL = "https://nyaa.si/"
@@ -9,7 +6,7 @@ module Sources
       url = "#{SEARCH_URL}?page=rss&q=#{URI.encode_www_form_component(keyword)}&c=1_0&f=0"
       xml = fetch_rss(url)
       parse_rss(xml)
-    rescue StandardError => e
+    rescue Faraday::Error => e
       Rails.logger.error "Nyaa#search failed: #{e.message}"
       []
     end
@@ -21,8 +18,8 @@ module Sources
     private
 
     def fetch_rss(url)
-      uri = URI.parse(url)
-      Net::HTTP.get(uri)
+      conn = Faraday.new { |f| f.options.timeout = 10; f.options.open_timeout = 5 }
+      conn.get(url).body
     end
 
     def parse_rss(xml)

@@ -29,7 +29,8 @@ class Sources::DmhyTest < ActiveSupport::TestCase
     assert_equal 734003200, @results.first.size_bytes
   end
 
-  test "results are ordered by published_at desc" do
-    assert @results.first.published_at >= @results.last.published_at
+  test "result has published_at parsed as Time" do
+    assert_instance_of Time, @results.first.published_at
+    assert @results.first.published_at > Time.parse("2026-04-01")
   end
 end

@@ -1,6 +1,3 @@
-require "uri"
-require "net/http"
-
 module Sources
   class Dmhy < Base
     SEARCH_URL = "https://share.dmhy.org/topics/rss/rss.xml"
@@ -8,7 +5,7 @@ module Sources
     def search(keyword, filters = {})
       xml = fetch_rss("#{SEARCH_URL}?keyword=#{URI.encode_www_form_component(keyword)}&sort_id=2")
       parse_rss(xml)
-    rescue StandardError => e
+    rescue Faraday::Error => e
       Rails.logger.error "Dmhy#search failed: #{e.message}"
       []
     end
@@ -20,8 +17,8 @@ module Sources
     private
 
     def fetch_rss(url)
-      uri = URI.parse(url)
-      Net::HTTP.get(uri)
+      conn = Faraday.new { |f| f.options.timeout = 10; f.options.open_timeout = 5 }
+      conn.get(url).body
     end
 
     def parse_rss(xml)
