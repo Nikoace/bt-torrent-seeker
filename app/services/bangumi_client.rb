@@ -16,8 +16,7 @@ class BangumiClient
   #           cover_url:, episode_count:, air_date:, air_weekday:, summary:, rating: }] }]
   def fetch_calendar
     response = @conn.get("/calendar")
-    body = response.body.is_a?(String) ? JSON.parse(response.body) : response.body
-    Array(body).map { |group| parse_group(group) }
+    Array(response.body).map { |group| parse_group(group) }
   rescue Faraday::Error => e
     Rails.logger.error "BangumiClient#fetch_calendar failed: #{e.message}"
     []

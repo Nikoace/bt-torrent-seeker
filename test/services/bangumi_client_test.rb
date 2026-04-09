@@ -60,6 +60,7 @@ class BangumiClientTest < ActiveSupport::TestCase
 
   def stub_request_with(json, &block)
     conn = Faraday.new do |builder|
+      builder.response :json
       builder.adapter :test do |stub|
         stub.get("/calendar") { [200, { "Content-Type" => "application/json" }, json] }
       end
@@ -70,6 +71,7 @@ class BangumiClientTest < ActiveSupport::TestCase
 
   def stub_error_request(&block)
     conn = Faraday.new do |builder|
+      builder.response :json
       builder.adapter :test do |stub|
         stub.get("/calendar") { raise Faraday::ConnectionFailed, "connection refused" }
       end
