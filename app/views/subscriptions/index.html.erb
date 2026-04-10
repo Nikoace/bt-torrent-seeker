@@ -1,0 +1,42 @@
+<h1 class="text-2xl font-bold mb-6">我的追番</h1>
+
+<% if @subscriptions.empty? %>
+  <p class="text-gray-500 text-center py-12">还没有订阅任何番剧。去首页选一部吧！</p>
+<% else %>
+  <div class="space-y-3">
+    <% @subscriptions.each do |sub| %>
+      <div class="bg-gray-800 rounded-lg p-4 flex items-center gap-4">
+        <% if sub.anime.cover_url.present? %>
+          <img src="<%= sub.anime.cover_url %>" class="w-12 h-16 object-cover rounded flex-shrink-0">
+        <% end %>
+
+        <div class="flex-1">
+          <%= link_to sub.anime.title_cn.presence || sub.anime.title,
+              anime_path(sub.anime), class: "font-medium hover:text-blue-400" %>
+          <div class="text-xs text-gray-400 mt-1">
+            关键词：<%= sub.keyword %>
+            <% if sub.sub_group.present? %> · 字幕组：<%= sub.sub_group %><% end %>
+            <% if sub.resolution.present? %> · 分辨率：<%= sub.resolution %><% end %>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <% if sub.active? %>
+            <%= button_to "暂停", subscription_path(sub),
+                params: { subscription: { active: false } }, method: :patch,
+                class: "text-xs text-yellow-400 hover:text-yellow-300 border border-yellow-700 px-2 py-1 rounded" %>
+          <% else %>
+            <span class="text-xs text-gray-500">已暂停</span>
+            <%= button_to "恢复", subscription_path(sub),
+                params: { subscription: { active: true } }, method: :patch,
+                class: "text-xs text-green-400 hover:text-green-300 border border-green-700 px-2 py-1 rounded" %>
+          <% end %>
+
+          <%= button_to "删除", subscription_path(sub), method: :delete,
+              data: { turbo_confirm: "确定取消订阅「#{sub.anime.title_cn}」？" },
+              class: "text-xs text-red-400 hover:text-red-300" %>
+        </div>
+      </div>
+    <% end %>
+  </div>
+<% end %>
