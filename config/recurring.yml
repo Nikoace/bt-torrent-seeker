@@ -1,10 +1,13 @@
-# Solid Queue recurring jobs — will be activated in Task 14
-# production:
-#   bangumi_sync:
-#     class: BangumiSyncJob
-#     schedule: "0 2 * * *"
-#     description: "每天凌晨2点同步Bangumi当季新番"
-#   subscription_check:
-#     class: SubscriptionCheckJob
-#     schedule: "*/30 * * * *"
-#     description: "每30分钟检查追番订阅新集"
+production: &production
+  bangumi_sync:
+    class: BangumiSyncJob
+    schedule: "0 2 * * *"
+    description: "每天凌晨2点同步Bangumi当季新番"
+
+  subscription_check:
+    class: SubscriptionCheckJob
+    schedule: "*/30 * * * *"
+    description: "每30分钟检查追番订阅新集"
+
+development:
+  <<: *production
