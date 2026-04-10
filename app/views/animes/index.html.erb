@@ -1,0 +1,40 @@
+<h1 class="text-2xl font-bold mb-6">当季新番</h1>
+
+<% weekday_names = %w[周日 周一 周二 周三 周四 周五 周六] %>
+
+<% if @animes_by_weekday.empty? %>
+  <div class="text-gray-400 text-center py-12">
+    <p>暂无番剧数据。</p>
+    <p class="mt-2 text-sm">请运行 <code class="bg-gray-800 px-1 rounded">BangumiSyncJob.perform_now</code> 同步数据。</p>
+  </div>
+<% else %>
+  <% @animes_by_weekday.each do |weekday, animes| %>
+    <section class="mb-8">
+      <h2 class="text-lg font-semibold text-gray-400 mb-3 border-b border-gray-700 pb-1">
+        <%= weekday_names[weekday] || "未知" %>
+      </h2>
+      <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-4">
+        <% animes.each do |anime| %>
+          <%= link_to anime_path(anime), class: "group block" do %>
+            <div class="bg-gray-800 rounded-lg overflow-hidden hover:ring-2 hover:ring-blue-500 transition">
+              <% if anime.cover_url.present? %>
+                <img src="<%= anime.cover_url %>" alt="<%= anime.title_cn %>"
+                     class="w-full aspect-[3/4] object-cover">
+              <% else %>
+                <div class="w-full aspect-[3/4] bg-gray-700 flex items-center justify-center text-gray-500">
+                  无封面
+                </div>
+              <% end %>
+              <div class="p-2">
+                <p class="text-sm font-medium truncate"><%= anime.title_cn.presence || anime.title %></p>
+                <% if anime.rating.present? %>
+                  <p class="text-xs text-yellow-400">★ <%= "%.1f" % anime.rating %></p>
+                <% end %>
+              </div>
+            </div>
+          <% end %>
+        <% end %>
+      </div>
+    </section>
+  <% end %>
+<% end %>
