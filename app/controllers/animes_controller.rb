@@ -7,9 +7,18 @@ class AnimesController < ApplicationController
 
   def show
     @anime = Anime.find(params[:id])
-    @torrents = @anime.torrents.order(published_at: :desc)
     @subscription = Subscription.find_by(anime: @anime)
-    @sub_groups = @torrents.pluck(:sub_group).uniq.compact
-    @resolutions = @torrents.pluck(:resolution).uniq.compact
+  end
+
+  def torrents
+    @anime = Anime.find(params[:id])
+    keyword = @anime.title_cn.presence || @anime.title
+    raw = SearchAggregator.search(keyword)
+    @results = raw.map do |r|
+      parsed = TorrentFilenameParser.parse(r.title)
+      { result: r, meta: parsed }
+    end
+    @sub_groups  = @results.filter_map { |r| r[:meta][:sub_group] }.uniq
+    @resolutions = @results.filter_map { |r| r[:meta][:resolution] }.uniq
   end
 end

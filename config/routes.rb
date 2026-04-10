@@ -3,7 +3,9 @@ Rails.application.routes.draw do
 
   root "animes#index"
 
-  resources :animes, only: [:index, :show]
+  resources :animes, only: [:index, :show] do
+    member { get :torrents }
+  end
   get  "search", to: "search#index"
   resources :subscriptions, only: [:index, :create, :update, :destroy]
   resources :notifications, only: [:index] do

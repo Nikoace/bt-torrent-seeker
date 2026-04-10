@@ -27,91 +27,18 @@
   </div>
 </div>
 
-<h2 class="text-xl font-bold mb-4">种子列表 (<%= @torrents.count %> 条)</h2>
+<h2 class="text-xl font-bold mb-4">种子列表</h2>
 
-<%# 过滤器和批量操作栏 — 由 Task 10 的 Stimulus controller 驱动 %>
-<div data-controller="torrent-filter magnet-copy" class="mb-4">
-  <div class="flex flex-wrap gap-3 items-center mb-3">
-    <select data-torrent-filter-target="subGroupFilter"
-            data-action="change->torrent-filter#filter"
-            class="bg-gray-800 border border-gray-600 rounded px-2 py-1 text-sm">
-      <option value="">全部字幕组</option>
-      <% @sub_groups.each do |sg| %>
-        <option value="<%= sg %>"><%= sg %></option>
-      <% end %>
-    </select>
-
-    <select data-torrent-filter-target="resolutionFilter"
-            data-action="change->torrent-filter#filter"
-            class="bg-gray-800 border border-gray-600 rounded px-2 py-1 text-sm">
-      <option value="">全部分辨率</option>
-      <% @resolutions.each do |res| %>
-        <option value="<%= res %>"><%= res %></option>
-      <% end %>
-    </select>
-
-    <label class="flex items-center gap-1 text-sm text-gray-300 cursor-pointer">
-      <input type="checkbox" data-magnet-copy-target="selectAll"
-             data-action="change->magnet-copy#toggleAll">
-      全选
-    </label>
-
-    <button data-action="click->magnet-copy#copyVisible"
-            data-magnet-copy-target="copyBtn"
-            class="bg-gray-700 hover:bg-gray-600 px-3 py-1 rounded text-sm">
-      复制全部磁力链
-    </button>
-
-    <span data-magnet-copy-target="selectedCount" class="text-sm text-gray-400 hidden">
-      已选 0 条
-    </span>
+<%= turbo_frame_tag "anime-torrents", src: torrents_anime_path(@anime) do %>
+  <%# 骨架屏：请求未完成时显示 %>
+  <div class="animate-pulse space-y-2 mb-4">
+    <div class="flex gap-3 mb-4">
+      <div class="h-8 w-28 bg-gray-700 rounded"></div>
+      <div class="h-8 w-28 bg-gray-700 rounded"></div>
+      <div class="h-8 w-24 bg-gray-700 rounded"></div>
+    </div>
+    <% 6.times do %>
+      <div class="h-10 bg-gray-800 rounded w-full"></div>
+    <% end %>
   </div>
-
-  <table class="w-full text-sm" data-torrent-filter-target="table">
-    <thead class="text-gray-400 border-b border-gray-700">
-      <tr>
-        <th class="py-2 w-8"></th>
-        <th class="py-2 text-left">标题</th>
-        <th class="py-2 text-right">大小</th>
-        <th class="py-2 text-right">做种</th>
-        <th class="py-2 text-center">来源</th>
-        <th class="py-2 text-right">发布时间</th>
-        <th class="py-2"></th>
-      </tr>
-    </thead>
-    <tbody>
-      <% @torrents.each do |torrent| %>
-        <tr class="border-b border-gray-800 hover:bg-gray-800/50"
-            data-sub-group="<%= torrent.sub_group %>"
-            data-resolution="<%= torrent.resolution %>"
-            data-magnet="<%= torrent.magnet_uri %>">
-          <td class="py-2">
-            <input type="checkbox" data-magnet-copy-target="row"
-                   data-action="change->magnet-copy#updateCount">
-          </td>
-          <td class="py-2 max-w-md">
-            <p class="truncate"><%= torrent.title %></p>
-            <span class="text-xs text-gray-500">
-              <%= torrent.sub_group %> · <%= torrent.resolution %>
-              <% if torrent.episode_number %> · 第<%= torrent.episode_number %>集<% end %>
-            </span>
-          </td>
-          <td class="py-2 text-right text-gray-400">
-            <%= torrent.size_bytes ? number_to_human_size(torrent.size_bytes) : "-" %>
-          </td>
-          <td class="py-2 text-right text-green-400"><%= torrent.seeders || "-" %></td>
-          <td class="py-2 text-center">
-            <span class="bg-gray-700 px-1.5 py-0.5 rounded text-xs"><%= torrent.source_site %></span>
-          </td>
-          <td class="py-2 text-right text-gray-400 text-xs">
-            <%= torrent.published_at&.strftime("%m/%d %H:%M") %>
-          </td>
-          <td class="py-2 pl-2">
-            <%= link_to "磁力", torrent.magnet_uri,
-                class: "bg-blue-700 hover:bg-blue-600 px-2 py-1 rounded text-xs" %>
-          </td>
-        </tr>
-      <% end %>
-    </tbody>
-  </table>
-</div>
+<% end %>
