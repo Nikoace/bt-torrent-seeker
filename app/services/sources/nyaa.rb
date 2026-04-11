@@ -26,12 +26,15 @@ module Sources
       doc = Nokogiri::XML(xml)
       doc.remove_namespaces!
       doc.css("item").filter_map do |item|
-        link = item.at_css("link")&.text.to_s.strip
-        next unless link.start_with?("magnet:")
+        info_hash = item.at_css("infoHash")&.text.to_s.strip
+        next if info_hash.empty?
+
+        title = item.at_css("title")&.text.to_s.strip
+        magnet = "magnet:?xt=urn:btih:#{info_hash}&dn=#{URI.encode_www_form_component(title)}"
 
         TorrentResult.new(
-          title:        item.at_css("title")&.text.to_s.strip,
-          magnet_uri:   link,
+          title:        title,
+          magnet_uri:   magnet,
           size_bytes:   parse_size(item.at_css("size")&.text),
           seeders:      item.at_css("seeders")&.text&.to_i,
           leechers:     item.at_css("leechers")&.text&.to_i,
