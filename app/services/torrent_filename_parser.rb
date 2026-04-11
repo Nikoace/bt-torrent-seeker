@@ -4,11 +4,11 @@ class TorrentFilenameParser
   EPISODE_BRACKET_RE = /[\[\(Ee](\d{1,3})[\]\)\s\.]/
   RESOLUTION_RE = /\b(4[Kk]|2160p|1080[pP]|720[pP]|480[pP]|3840x2160|1920x1080|1280x720)\b/
   LANGUAGE_PATTERNS = [
-    [/简繁|CHS[+&]CHT|GB[+&]BIG5|双语/i, "简繁双语"],
-    [/简体|简中|\bCHS\b|\bGB\b/,          "简体中文"],
-    [/繁体|繁中|\bCHT\b|\bBIG5\b/,        "繁体中文"],
-    [/英语|英文|\bENG\b/i,                "英语"],
-    [/\bRAW\b|生肉/,                      "无字幕"],
+    [ /简繁|CHS[+&]CHT|GB[+&]BIG5|双语/i, "简繁双语" ],
+    [ /简体|简中|\bCHS\b|\bGB\b/, "简体中文" ],
+    [ /繁体|繁中|\bCHT\b|\bBIG5\b/, "繁体中文" ],
+    [ /英语|英文|\bENG\b/i, "英语" ],
+    [ /\bRAW\b|生肉/, "无字幕" ]
   ].freeze
 
   def self.parse(filename)

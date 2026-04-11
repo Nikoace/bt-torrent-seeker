@@ -62,7 +62,7 @@ class BangumiClientTest < ActiveSupport::TestCase
     conn = Faraday.new do |builder|
       builder.response :json
       builder.adapter :test do |stub|
-        stub.get("/calendar") { [200, { "Content-Type" => "application/json" }, json] }
+        stub.get("/calendar") { [ 200, { "Content-Type" => "application/json" }, json ] }
       end
     end
     @client.instance_variable_set(:@conn, conn)

@@ -24,7 +24,7 @@ gem "faraday", "~> 2.0"
 gem "nokogiri"
 
 # Traditional-to-simplified Chinese conversion for sub-group deduplication
-gem "ropencc"
+gem "ropencc", require: false
 
 # Rails i18n translations for zh-CN (ActiveRecord error messages, etc.)
 gem "rails-i18n", "~> 8.0"
@@ -76,4 +76,3 @@ group :test do
   gem "capybara"
   gem "selenium-webdriver"
 end
-

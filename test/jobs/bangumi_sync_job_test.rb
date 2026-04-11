@@ -12,9 +12,9 @@ class BangumiSyncJobTest < ActiveJob::TestCase
   end
 
   test "creates anime from bangumi calendar data" do
-    fake_data = [{
+    fake_data = [ {
       weekday: { id: 1, cn: "星期一" },
-      items: [{
+      items: [ {
         bangumi_id: 99999,
         title: "Test Anime",
         title_cn: "测试番剧",
@@ -24,8 +24,8 @@ class BangumiSyncJobTest < ActiveJob::TestCase
         air_weekday: 1,
         summary: "Test summary",
         rating: 8.5
-      }]
-    }]
+      } ]
+    } ]
 
     assert_difference "Anime.count", 1 do
       job_with_calendar(fake_data).perform_now
@@ -40,17 +40,17 @@ class BangumiSyncJobTest < ActiveJob::TestCase
     Anime.create!(bangumi_id: 99998, title: "Old Title",
                   season_year: 2026, season_quarter: 2)
 
-    fake_data = [{
+    fake_data = [ {
       weekday: { id: 1, cn: "星期一" },
-      items: [{
+      items: [ {
         bangumi_id: 99998,
         title: "New Title",
         title_cn: "新标题",
         cover_url: nil, episode_count: 12,
         air_date: "2026-04-01", air_weekday: 1,
         summary: "", rating: nil
-      }]
-    }]
+      } ]
+    } ]
 
     assert_no_difference "Anime.count" do
       job_with_calendar(fake_data).perform_now

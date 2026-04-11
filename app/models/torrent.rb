@@ -3,7 +3,7 @@ class Torrent < ApplicationRecord
 
   validates :title, presence: true
   validates :magnet_uri, presence: true,
-            format: { with: /\Amagnet:/, message: "must be a magnet link" }
+            format: { with: /\Amagnet:\?\S+\z/, message: "must be a magnet link" }
 
   before_create :parse_filename_metadata
 

@@ -3,13 +3,13 @@ Rails.application.routes.draw do
 
   root "animes#index"
 
-  resources :animes, only: [:index, :show] do
+  resources :animes, only: [ :index, :show ] do
     member { get :torrents }
     collection { get "from_bangumi/:bangumi_id", action: :from_bangumi, as: :from_bangumi }
   end
-  get  "search", to: "search#index"
-  resources :subscriptions, only: [:index, :create, :update, :destroy]
-  resources :notifications, only: [:index] do
+  get "search", to: "search#index"
+  resources :subscriptions, only: [ :index, :create, :update, :destroy ]
+  resources :notifications, only: [ :index ] do
     collection do
       patch :mark_all_read
     end

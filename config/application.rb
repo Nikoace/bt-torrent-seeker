@@ -17,7 +17,7 @@ module BtTorrentSeeker
     config.autoload_lib(ignore: %w[assets tasks])
 
     config.i18n.default_locale = :"zh-CN"
-    config.i18n.available_locales = [:"zh-CN"]
+    config.i18n.available_locales = [ :"zh-CN" ]
 
     # Configuration for the application, engines, and railties goes here.
     #
