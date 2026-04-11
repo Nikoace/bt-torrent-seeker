@@ -8,3 +8,30 @@
  *
  * Consider organizing styles into separate files for maintainability.
  */
+
+/* Turbo Frame loading state — spinner overlay */
+turbo-frame[aria-busy="true"] {
+  position: relative;
+  min-height: 4rem;
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+turbo-frame[aria-busy="true"]::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 2rem;
+  height: 2rem;
+  margin: -1rem 0 0 -1rem;
+  border: 3px solid rgba(255, 255, 255, 0.15);
+  border-top-color: rgba(96, 165, 250, 0.9);
+  border-radius: 50%;
+  animation: turbo-spinner 0.7s linear infinite;
+  z-index: 10;
+}
+
+@keyframes turbo-spinner {
+  to { transform: rotate(360deg); }
+}

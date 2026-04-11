@@ -1,13 +1,36 @@
-production: &production
+# examples:
+#   periodic_cleanup:
+#     class: CleanSoftDeletedRecordsJob
+#     queue: background
+#     args: [ 1000, { batch_size: 500 } ]
+#     schedule: every hour
+#   periodic_cleanup_with_command:
+#     command: "SoftDeletedRecord.due.delete_all"
+#     priority: 2
+#     schedule: at 5am every day
+
+production:
+  clear_solid_queue_finished_jobs:
+    command: "SolidQueue::Job.clear_finished_in_batches(sleep_between_batches: 0.3)"
+    schedule: every hour at minute 12
+
   bangumi_sync:
     class: BangumiSyncJob
     schedule: "0 2 * * *"
-    description: "每天凌晨2点同步Bangumi当季新番"
+    description: "Daily sync anime from Bangumi"
 
   subscription_check:
     class: SubscriptionCheckJob
     schedule: "*/30 * * * *"
-    description: "每30分钟检查追番订阅新集"
+    description: "Check subscriptions for new episodes"
 
 development:
-  <<: *production
+  bangumi_sync:
+    class: BangumiSyncJob
+    schedule: "0 2 * * *"
+    description: "Daily sync anime from Bangumi"
+
+  subscription_check:
+    class: SubscriptionCheckJob
+    schedule: "*/30 * * * *"
+    description: "Check subscriptions for new episodes"
