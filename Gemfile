@@ -23,6 +23,9 @@ gem "jbuilder"
 gem "faraday", "~> 2.0"
 gem "nokogiri"
 
+# Traditional-to-simplified Chinese conversion for sub-group deduplication
+gem "ropencc"
+
 # Use Active Model has_secure_password [https://guides.rubyonrails.org/active_model_basics.html#securepassword]
 # gem "bcrypt", "~> 3.1.7"
 

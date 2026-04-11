@@ -8,8 +8,8 @@
                 data-action="change->torrent-filter#filter"
                 class="bg-gray-800 border border-gray-600 rounded px-2 py-1 text-sm">
           <option value="">全部字幕组</option>
-          <% @sub_groups.each do |sg| %>
-            <option value="<%= sg %>"><%= sg %></option>
+          <% @sub_groups.each do |simplified_key, display_name| %>
+            <option value="<%= simplified_key %>"><%= display_name %></option>
           <% end %>
         </select>
 
@@ -21,6 +21,28 @@
             <option value="<%= res %>"><%= res %></option>
           <% end %>
         </select>
+
+        <% if @languages.any? %>
+          <select data-torrent-filter-target="languageFilter"
+                  data-action="change->torrent-filter#filter"
+                  class="bg-gray-800 border border-gray-600 rounded px-2 py-1 text-sm">
+            <option value="">全部语言</option>
+            <% @languages.each do |lang| %>
+              <option value="<%= lang %>"><%= lang %></option>
+            <% end %>
+          </select>
+        <% end %>
+
+        <% if @sources.length > 1 %>
+          <select data-torrent-filter-target="sourceFilter"
+                  data-action="change->torrent-filter#filter"
+                  class="bg-gray-800 border border-gray-600 rounded px-2 py-1 text-sm">
+            <option value="">全部来源</option>
+            <% @sources.each do |src| %>
+              <option value="<%= src %>"><%= { "dmhy" => "动漫花园", "nyaa" => "Nyaa" }[src] || src.upcase %></option>
+            <% end %>
+          </select>
+        <% end %>
 
         <label class="flex items-center gap-1 text-sm text-gray-300 cursor-pointer">
           <input type="checkbox" data-magnet-copy-target="selectAll"
@@ -57,8 +79,10 @@
           <% @results.each do |entry| %>
             <% r = entry[:result]; m = entry[:meta] %>
             <tr class="border-b border-gray-800 hover:bg-gray-800/50"
-                data-sub-group="<%= m[:sub_group] %>"
+                data-sub-group="<%= t2s(m[:sub_group].to_s) %>"
                 data-resolution="<%= m[:resolution] %>"
+                data-language="<%= m[:language] %>"
+                data-source="<%= r.source_site %>"
                 data-magnet="<%= r.magnet_uri %>">
               <td class="py-2">
                 <input type="checkbox" data-magnet-copy-target="row"

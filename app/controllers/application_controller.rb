@@ -4,4 +4,21 @@ class ApplicationController < ActionController::Base
 
   # Changes to the importmap will invalidate the etag for HTML responses
   stale_when_importmap_changes
+
+  private
+
+  # Convert traditional Chinese to simplified for deduplication purposes.
+  # Uses a lazily-initialized OpenCC converter (thread-safe class variable).
+  def t2s(str)
+    return str if str.blank?
+    self.class.opencc_converter.convert(str)
+  end
+  helper_method :t2s
+
+  def self.opencc_converter
+    @opencc_converter ||= begin
+      require "ropencc"
+      Ropencc.open("t2s.json")
+    end
+  end
 end
