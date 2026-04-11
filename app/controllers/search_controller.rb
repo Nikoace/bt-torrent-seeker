@@ -1,14 +1,10 @@
 class SearchController < ApplicationController
   def index
     @query = params[:q].to_s.strip
-    @results = []
+    @animes = []
 
     if @query.present?
-      filters = {
-        sub_group:  params[:sub_group].presence,
-        resolution: params[:resolution].presence
-      }.compact
-      @results = SearchAggregator.search(@query, filters)
+      @animes = BangumiClient.new.search_subjects(@query)
     end
   end
 end

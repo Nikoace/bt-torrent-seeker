@@ -1,4 +1,4 @@
-<h1 class="text-2xl font-bold mb-6">搜索种子</h1>
+<h1 class="text-2xl font-bold mb-6">搜索番剧</h1>
 
 <%= form_with url: search_path, method: :get, data: { turbo_frame: "search-results" }, class: "mb-6" do |f| %>
   <div class="flex gap-3 flex-wrap">
@@ -6,59 +6,47 @@
         class: "flex-1 min-w-48 bg-gray-800 border border-gray-600 rounded px-3 py-2 text-sm focus:outline-none focus:border-blue-500",
         autofocus: true %>
 
-    <select name="resolution" class="bg-gray-800 border border-gray-600 rounded px-2 py-2 text-sm">
-      <option value="">全部分辨率</option>
-      <% %w[4K 1080p 720p].each do |res| %>
-        <option value="<%= res %>" <%= "selected" if params[:resolution] == res %>><%= res %></option>
-      <% end %>
-    </select>
-
-    <%= f.submit "搜索", class: "bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded text-sm cursor-pointer" %>
+    <%= f.submit "搜索", class: "bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded text-sm cursor-pointer",
+        data: { turbo_submits_with: "搜索中..." } %>
   </div>
 <% end %>
 
 <%= turbo_frame_tag "search-results" do %>
   <% if @query.blank? %>
-    <p class="text-gray-500 text-center py-12">输入关键词开始搜索</p>
-  <% elsif @results.empty? %>
-    <p class="text-gray-500 text-center py-12">未找到 "<%= @query %>" 的相关种子</p>
+    <p class="text-gray-500 text-center py-12">输入番剧名称开始搜索</p>
+  <% elsif @animes.empty? %>
+    <p class="text-gray-500 text-center py-12">未找到 "<%= @query %>" 的相关番剧</p>
   <% else %>
-    <p class="text-gray-400 text-sm mb-3">找到 <%= @results.length %> 条结果</p>
-    <table class="w-full text-sm">
-      <thead class="text-gray-400 border-b border-gray-700">
-        <tr>
-          <th class="py-2 text-left">标题</th>
-          <th class="py-2 text-right">大小</th>
-          <th class="py-2 text-right">做种</th>
-          <th class="py-2 text-center">来源</th>
-          <th class="py-2 text-right">发布时间</th>
-          <th class="py-2"></th>
-        </tr>
-      </thead>
-      <tbody>
-        <% @results.each do |result| %>
-          <tr class="border-b border-gray-800 hover:bg-gray-800/50">
-            <td class="py-2 max-w-lg">
-              <p class="truncate"><%= result.title %></p>
-              <span class="text-xs text-gray-500"><%= result.source_site %></span>
-            </td>
-            <td class="py-2 text-right text-gray-400">
-              <%= result.size_bytes ? number_to_human_size(result.size_bytes) : "-" %>
-            </td>
-            <td class="py-2 text-right text-green-400"><%= result.seeders || "-" %></td>
-            <td class="py-2 text-center">
-              <span class="bg-gray-700 px-1.5 py-0.5 rounded text-xs"><%= result.source_site %></span>
-            </td>
-            <td class="py-2 text-right text-gray-400 text-xs">
-              <%= result.published_at&.strftime("%m/%d %H:%M") %>
-            </td>
-            <td class="py-2 pl-2">
-              <%= link_to "磁力", result.magnet_uri,
-                  class: "bg-blue-700 hover:bg-blue-600 px-2 py-1 rounded text-xs" %>
-            </td>
-          </tr>
+    <p class="text-xs text-gray-500 mb-4"><%= @animes.length %> 个结果，点击番剧进入详情页搜索种子</p>
+    <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-4">
+      <% @animes.each do |anime| %>
+        <%= link_to from_bangumi_animes_path(bangumi_id: anime[:bangumi_id]),
+                    class: "group block",
+                    data: { turbo_frame: "_top" } do %>
+          <div class="bg-gray-800 rounded-lg overflow-hidden hover:ring-2 hover:ring-blue-500 transition">
+            <% if anime[:cover_url].present? %>
+              <img src="<%= anime[:cover_url] %>" alt="<%= anime[:title_cn] %>"
+                   class="w-full aspect-[3/4] object-cover">
+            <% else %>
+              <div class="w-full aspect-[3/4] bg-gray-700 flex items-center justify-center text-gray-500 text-xs">
+                无封面
+              </div>
+            <% end %>
+            <div class="p-2">
+              <p class="text-sm font-medium truncate"><%= anime[:title_cn].presence || anime[:title] %></p>
+              <p class="text-xs text-gray-500 truncate"><%= anime[:title] %></p>
+              <div class="flex items-center gap-2 mt-1">
+                <% if anime[:rating].present? && anime[:rating].to_f > 0 %>
+                  <span class="text-xs text-yellow-400">★ <%= "%.1f" % anime[:rating].to_f %></span>
+                <% end %>
+                <% if anime[:air_date].present? %>
+                  <span class="text-xs text-gray-500"><%= anime[:air_date].to_s.slice(0, 7) %></span>
+                <% end %>
+              </div>
+            </div>
+          </div>
         <% end %>
-      </tbody>
-    </table>
+      <% end %>
+    </div>
   <% end %>
 <% end %>

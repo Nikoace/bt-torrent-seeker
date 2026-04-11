@@ -5,6 +5,7 @@ Rails.application.routes.draw do
 
   resources :animes, only: [:index, :show] do
     member { get :torrents }
+    collection { get "from_bangumi/:bangumi_id", action: :from_bangumi, as: :from_bangumi }
   end
   get  "search", to: "search#index"
   resources :subscriptions, only: [:index, :create, :update, :destroy]
