@@ -1,17 +1,17 @@
-<h1 class="text-2xl font-bold mb-6">当季新番</h1>
+<h1 class="text-2xl font-bold mb-6"><%= t(".title") %></h1>
 
-<% weekday_names = %w[周日 周一 周二 周三 周四 周五 周六] %>
+<% weekday_names = t(".weekdays") %>
 
 <% if @animes_by_weekday.empty? %>
   <div class="text-gray-400 text-center py-12">
-    <p>暂无番剧数据。</p>
-    <p class="mt-2 text-sm">请运行 <code class="bg-gray-800 px-1 rounded">BangumiSyncJob.perform_now</code> 同步数据。</p>
+    <p><%= t(".no_data") %></p>
+    <p class="mt-2 text-sm"><%= t(".no_data_hint_html") %></p>
   </div>
 <% else %>
   <% @animes_by_weekday.each do |weekday, animes| %>
     <section class="mb-8">
       <h2 class="text-lg font-semibold text-gray-400 mb-3 border-b border-gray-700 pb-1">
-        <%= weekday_names[weekday] || "未知" %>
+        <%= weekday_names[weekday] || t(".unknown_weekday") %>
       </h2>
       <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-4">
         <% animes.each do |anime| %>
@@ -22,7 +22,7 @@
                      class="w-full aspect-[3/4] object-cover">
               <% else %>
                 <div class="w-full aspect-[3/4] bg-gray-700 flex items-center justify-center text-gray-500">
-                  无封面
+                  <%= t("common.no_cover") %>
                 </div>
               <% end %>
               <div class="p-2">

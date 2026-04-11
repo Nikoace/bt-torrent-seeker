@@ -9,17 +9,17 @@
     <div class="flex gap-4 mt-2 text-sm text-gray-300">
       <span>📅 <%= @anime.air_date %></span>
       <% if @anime.rating %><span>★ <%= "%.1f" % @anime.rating %></span><% end %>
-      <% if @anime.episode_count %><span>共 <%= @anime.episode_count %> 集</span><% end %>
+      <% if @anime.episode_count %><span><%= t(".episode_count", count: @anime.episode_count) %></span><% end %>
     </div>
     <p class="mt-3 text-gray-300 text-sm line-clamp-4"><%= @anime.summary %></p>
 
     <div class="mt-4">
       <% if @subscription %>
-        <span class="bg-green-800 text-green-200 px-3 py-1 rounded text-sm">✓ 已订阅</span>
-        <%= button_to "取消订阅", subscription_path(@subscription), method: :delete,
+        <span class="bg-green-800 text-green-200 px-3 py-1 rounded text-sm"><%= t(".subscribed") %></span>
+        <%= button_to t(".unsubscribe"), subscription_path(@subscription), method: :delete,
             class: "ml-2 text-sm text-red-400 hover:text-red-300" %>
       <% else %>
-        <%= button_to "+ 订阅此番", subscriptions_path,
+        <%= button_to t(".subscribe"), subscriptions_path,
             params: { subscription: { anime_id: @anime.id, keyword: @anime.title_cn.presence || @anime.title } },
             class: "bg-blue-600 hover:bg-blue-700 text-white px-4 py-1.5 rounded text-sm" %>
       <% end %>
@@ -27,7 +27,7 @@
   </div>
 </div>
 
-<h2 class="text-xl font-bold mb-4">种子列表</h2>
+<h2 class="text-xl font-bold mb-4"><%= t(".torrents_heading") %></h2>
 
 <%= turbo_frame_tag "anime-torrents", src: torrents_anime_path(@anime) do %>
   <%# 骨架屏：请求未完成时显示 %>

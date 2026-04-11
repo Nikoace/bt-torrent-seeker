@@ -1,0 +1,89 @@
+zh-CN:
+  app_name: "番剧追踪"
+
+  nav:
+    search: "搜索"
+    subscriptions: "我的追番"
+    notifications: "🔔 通知"
+
+  common:
+    no_cover: "无封面"
+    magnet: "磁力"
+    all_sub_groups: "全部字幕组"
+    all_resolutions: "全部分辨率"
+    all_languages: "全部语言"
+    all_sources: "全部来源"
+    select_all: "全选"
+    copy_magnets: "复制全部磁力链"
+    sources:
+      dmhy: "动漫花园"
+      nyaa: "Nyaa"
+
+  animes:
+    index:
+      title: "当季新番"
+      no_data: "暂无番剧数据。"
+      no_data_hint_html: "请运行 <code class=\"bg-gray-800 px-1 rounded\">BangumiSyncJob.perform_now</code> 同步数据。"
+      unknown_weekday: "未知"
+      weekdays:
+        - "周日"
+        - "周一"
+        - "周二"
+        - "周三"
+        - "周四"
+        - "周五"
+        - "周六"
+    show:
+      episode_count: "共 %{count} 集"
+      subscribed: "✓ 已订阅"
+      unsubscribe: "取消订阅"
+      subscribe: "+ 订阅此番"
+      torrents_heading: "种子列表"
+    torrents:
+      no_results: "暂无相关种子"
+      result_count: "%{count} 条结果"
+      episode: "第%{number}集"
+      table:
+        title: "标题"
+        size: "大小"
+        seeders: "做种"
+        source: "来源"
+        published_at: "发布时间"
+
+  search:
+    index:
+      title: "搜索番剧"
+      placeholder: "输入番剧名称..."
+      submit: "搜索"
+      submitting: "搜索中..."
+      prompt: "输入番剧名称开始搜索"
+      no_results: "未找到 \"%{query}\" 的相关番剧"
+      result_count: "%{count} 个结果，点击番剧进入详情页搜索种子"
+
+  notifications:
+    index:
+      title: "通知中心"
+      mark_all_read: "全部标记已读"
+      no_notifications: "暂无通知"
+
+  subscriptions:
+    index:
+      title: "我的追番"
+      no_subscriptions: "还没有订阅任何番剧。去首页选一部吧！"
+      keyword_label: "关键词："
+      sub_group_label: "字幕组："
+      resolution_label: "分辨率："
+      pause: "暂停"
+      paused: "已暂停"
+      resume: "恢复"
+      delete: "删除"
+      confirm_delete: "确定取消订阅「%{title}」？"
+    flash:
+      subscribed: "已订阅 %{title}"
+      subscribe_failed: "订阅失败：%{errors}"
+      updated: "已更新订阅状态"
+      deleted: "已取消订阅"
+
+  controllers:
+    animes:
+      fetch_failed: "未能获取该番剧信息"

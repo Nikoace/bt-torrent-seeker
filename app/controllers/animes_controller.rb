@@ -40,7 +40,7 @@ class AnimesController < ApplicationController
         data[:season_quarter] ||= (today.month / 3.0).ceil.to_i
         anime = Anime.create!(data)
       else
-        redirect_to root_path, alert: "未能获取该番剧信息"
+        redirect_to root_path, alert: t("controllers.animes.fetch_failed")
         return
       end
     end

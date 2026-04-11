@@ -1,13 +1,13 @@
 <div class="flex items-center justify-between mb-6">
-  <h1 class="text-2xl font-bold">通知中心</h1>
+  <h1 class="text-2xl font-bold"><%= t(".title") %></h1>
   <% if Notification.unread.any? %>
-    <%= button_to "全部标记已读", mark_all_read_notifications_path, method: :patch,
+    <%= button_to t(".mark_all_read"), mark_all_read_notifications_path, method: :patch,
         class: "text-sm text-gray-400 hover:text-white border border-gray-600 px-3 py-1 rounded" %>
   <% end %>
 </div>
 
 <% if @notifications.empty? %>
-  <p class="text-gray-500 text-center py-12">暂无通知</p>
+  <p class="text-gray-500 text-center py-12"><%= t(".no_notifications") %></p>
 <% else %>
   <div class="space-y-2">
     <% @notifications.each do |notification| %>
@@ -23,7 +23,7 @@
         </div>
 
         <% if notification.torrent %>
-          <%= link_to "磁力", notification.torrent.magnet_uri,
+          <%= link_to t("common.magnet"), notification.torrent.magnet_uri,
               class: "bg-blue-700 hover:bg-blue-600 px-3 py-1 rounded text-sm flex-shrink-0" %>
         <% end %>
 

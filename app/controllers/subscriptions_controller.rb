@@ -9,22 +9,22 @@ class SubscriptionsController < ApplicationController
 
     if @subscription.save
       redirect_back fallback_location: subscriptions_path,
-                    notice: "已订阅 #{@subscription.anime.title_cn}"
+                    notice: t("subscriptions.flash.subscribed", title: @subscription.anime.title_cn)
     else
       redirect_back fallback_location: root_path,
-                    alert: "订阅失败：#{@subscription.errors.full_messages.join(', ')}"
+                    alert: t("subscriptions.flash.subscribe_failed", errors: @subscription.errors.full_messages.join(", "))
     end
   end
 
   def update
     @subscription = Subscription.find(params[:id])
     @subscription.update!(active: params[:subscription][:active])
-    redirect_to subscriptions_path, notice: "已更新订阅状态"
+    redirect_to subscriptions_path, notice: t("subscriptions.flash.updated")
   end
 
   def destroy
     Subscription.find(params[:id]).destroy
-    redirect_to subscriptions_path, notice: "已取消订阅"
+    redirect_to subscriptions_path, notice: t("subscriptions.flash.deleted")
   end
 
   private

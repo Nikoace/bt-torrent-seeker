@@ -4,7 +4,7 @@ class SubscriptionTest < ActiveSupport::TestCase
   test "requires anime" do
     sub = Subscription.new
     assert_not sub.valid?
-    assert_includes sub.errors[:anime], "must exist"
+    assert_includes sub.errors[:anime], "必须存在"
   end
 
   test "active defaults to true" do

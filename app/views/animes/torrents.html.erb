@@ -1,13 +1,13 @@
 <%= turbo_frame_tag "anime-torrents" do %>
   <% if @results.empty? %>
-    <p class="text-gray-500 text-center py-12">暂无相关种子</p>
+    <p class="text-gray-500 text-center py-12"><%= t(".no_results") %></p>
   <% else %>
     <div data-controller="torrent-filter magnet-copy" class="mb-4">
       <div class="flex flex-wrap gap-3 items-center mb-3">
         <select data-torrent-filter-target="subGroupFilter"
                 data-action="change->torrent-filter#filter"
                 class="bg-gray-800 border border-gray-600 rounded px-2 py-1 text-sm">
-          <option value="">全部字幕组</option>
+          <option value=""><%= t("common.all_sub_groups") %></option>
           <% @sub_groups.each do |simplified_key, display_name| %>
             <option value="<%= simplified_key %>"><%= display_name %></option>
           <% end %>
@@ -16,7 +16,7 @@
         <select data-torrent-filter-target="resolutionFilter"
                 data-action="change->torrent-filter#filter"
                 class="bg-gray-800 border border-gray-600 rounded px-2 py-1 text-sm">
-          <option value="">全部分辨率</option>
+          <option value=""><%= t("common.all_resolutions") %></option>
           <% @resolutions.each do |res| %>
             <option value="<%= res %>"><%= res %></option>
           <% end %>
@@ -26,7 +26,7 @@
           <select data-torrent-filter-target="languageFilter"
                   data-action="change->torrent-filter#filter"
                   class="bg-gray-800 border border-gray-600 rounded px-2 py-1 text-sm">
-            <option value="">全部语言</option>
+            <option value=""><%= t("common.all_languages") %></option>
             <% @languages.each do |lang| %>
               <option value="<%= lang %>"><%= lang %></option>
             <% end %>
@@ -37,9 +37,9 @@
           <select data-torrent-filter-target="sourceFilter"
                   data-action="change->torrent-filter#filter"
                   class="bg-gray-800 border border-gray-600 rounded px-2 py-1 text-sm">
-            <option value="">全部来源</option>
+            <option value=""><%= t("common.all_sources") %></option>
             <% @sources.each do |src| %>
-              <option value="<%= src %>"><%= { "dmhy" => "动漫花园", "nyaa" => "Nyaa" }[src] || src.upcase %></option>
+              <option value="<%= src %>"><%= t("common.sources.#{src}", default: src.upcase) %></option>
             <% end %>
           </select>
         <% end %>
@@ -47,31 +47,31 @@
         <label class="flex items-center gap-1 text-sm text-gray-300 cursor-pointer">
           <input type="checkbox" data-magnet-copy-target="selectAll"
                  data-action="change->magnet-copy#toggleAll">
-          全选
+          <%= t("common.select_all") %>
         </label>
 
         <button data-action="click->magnet-copy#copyVisible"
                 data-magnet-copy-target="copyBtn"
                 class="bg-gray-700 hover:bg-gray-600 px-3 py-1 rounded text-sm">
-          复制全部磁力链
+          <%= t("common.copy_magnets") %>
         </button>
 
         <span data-magnet-copy-target="selectedCount" class="text-sm text-gray-400 hidden">
           已选 0 条
         </span>
 
-        <span class="ml-auto text-xs text-gray-500"><%= @results.length %> 条结果</span>
+        <span class="ml-auto text-xs text-gray-500"><%= t(".result_count", count: @results.length) %></span>
       </div>
 
       <table class="w-full text-sm" data-torrent-filter-target="table">
         <thead class="text-gray-400 border-b border-gray-700">
           <tr>
             <th class="py-2 w-8"></th>
-            <th class="py-2 text-left">标题</th>
-            <th class="py-2 text-right">大小</th>
-            <th class="py-2 text-right">做种</th>
-            <th class="py-2 text-center">来源</th>
-            <th class="py-2 text-right">发布时间</th>
+            <th class="py-2 text-left"><%= t(".table.title") %></th>
+            <th class="py-2 text-right"><%= t(".table.size") %></th>
+            <th class="py-2 text-right"><%= t(".table.seeders") %></th>
+            <th class="py-2 text-center"><%= t(".table.source") %></th>
+            <th class="py-2 text-right"><%= t(".table.published_at") %></th>
             <th class="py-2"></th>
           </tr>
         </thead>
@@ -91,7 +91,7 @@
               <td class="py-2 max-w-md">
                 <p class="truncate"><%= r.title %></p>
                 <span class="text-xs text-gray-500">
-                  <%= m[:sub_group] %><% if m[:resolution] %> · <%= m[:resolution] %><% end %><% if m[:episode_number] %> · 第<%= m[:episode_number] %>集<% end %>
+                  <%= m[:sub_group] %><% if m[:resolution] %> · <%= m[:resolution] %><% end %><% if m[:episode_number] %> · <%= t(".episode", number: m[:episode_number]) %><% end %>
                 </span>
               </td>
               <td class="py-2 text-right text-gray-400">
@@ -105,7 +105,7 @@
                 <%= r.published_at&.strftime("%m/%d %H:%M") %>
               </td>
               <td class="py-2 pl-2">
-                <%= link_to "磁力", r.magnet_uri,
+                <%= link_to t("common.magnet"), r.magnet_uri,
                     class: "bg-blue-700 hover:bg-blue-600 px-2 py-1 rounded text-xs" %>
               </td>
             </tr>

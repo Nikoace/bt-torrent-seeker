@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html>
   <head>
-    <title><%= content_for(:title) || "Bt Torrent Seeker" %></title>
+    <title><%= content_for(:title) || t("app_name") %></title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="application-name" content="Bt Torrent Seeker">
@@ -26,13 +26,24 @@
 
   <body class="bg-gray-900 text-gray-100 min-h-screen">
     <nav class="bg-gray-800 border-b border-gray-700 px-6 py-3 flex items-center gap-6">
-      <%= link_to "🎌 番剧追踪", root_path, class: "text-xl font-bold text-white" %>
-      <%= link_to "搜索", search_path, class: "text-gray-300 hover:text-white" %>
-      <%= link_to "我的追番", subscriptions_path, class: "text-gray-300 hover:text-white" %>
+      <%= link_to "🎌 #{t('app_name')}", root_path, class: "text-xl font-bold text-white" %>
+      <%= link_to t("nav.search"), search_path, class: "text-gray-300 hover:text-white" %>
+      <%= link_to t("nav.subscriptions"), subscriptions_path, class: "text-gray-300 hover:text-white" %>
       <div class="ml-auto">
         <%= render "layouts/notification_badge" %>
       </div>
     </nav>
+
+    <% if notice.present? || alert.present? %>
+      <div class="px-6 pt-4">
+        <% if notice.present? %>
+          <div class="bg-green-800 text-green-100 px-4 py-2 rounded text-sm mb-2"><%= notice %></div>
+        <% end %>
+        <% if alert.present? %>
+          <div class="bg-red-800 text-red-100 px-4 py-2 rounded text-sm mb-2"><%= alert %></div>
+        <% end %>
+      </div>
+    <% end %>
 
     <main class="px-6 py-6">
       <%= yield %>
