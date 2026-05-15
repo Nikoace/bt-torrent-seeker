@@ -20,7 +20,7 @@ gem "tailwindcss-rails"
 gem "jbuilder"
 
 # HTTP client and HTML parser for external APIs (Bangumi.tv, BT site RSS)
-gem "faraday", "~> 2.0"
+gem "faraday", "~> 2.14"
 gem "nokogiri"
 
 # Traditional-to-simplified Chinese conversion for sub-group deduplication
